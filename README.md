@@ -2,29 +2,17 @@
 
 EventPro is a PHP and MySQL event management application. Users can create and manage events, search for people and events, edit profiles, and exchange private messages.
 
-## Run with Docker (recommended)
-
-Install Docker Desktop (or Docker Engine with the Compose plugin), clone this repository, and run:
-
-```sh
-docker compose up --build
-```
-
-Open [http://localhost:8080](http://localhost:8080) and create an account. Docker starts PHP with the required `pdo_mysql` extension and MySQL, creates the schema from `database.sql`, and stores database data and profile uploads in Docker volumes.
-
-The default credentials are for local development only. To change the MySQL passwords, set `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` in the environment before starting the containers. The app database user only receives the privileges created by the MySQL image for the `eventpro` database.
-
-To stop the app, press `Ctrl+C` or run `docker compose down`. To also delete the database and uploaded files, run `docker compose down -v` (this permanently removes local data).
-
 ## Run with XAMPP
 
-1. Install PHP 7.4+ with the PDO MySQL extension and MySQL 5.7+ or MariaDB 10.3+.
-2. Copy the repository into XAMPP's `htdocs` directory and start Apache and MySQL.
-3. Import `database.sql` using phpMyAdmin.
-4. Update the connection values in `includes/db.php` if your local database credentials differ from the defaults (`localhost`, database `eventpro`, user `root`, and an empty password).
-5. Open `http://localhost/eventpro/register.php` (adjust the folder name if needed).
+1. Install XAMPP with PHP 7.4+ and the PDO MySQL extension.
+2. Copy or clone this repository into XAMPP's `htdocs` directory. The folder should be named `eventpro` for the URL below to work.
+3. Start Apache and MySQL from the XAMPP control panel.
+4. Open phpMyAdmin at [http://localhost/phpmyadmin](http://localhost/phpmyadmin), select **Import**, choose `database.sql`, and run it. The script creates the `eventpro` database and its tables.
+5. Open [http://localhost/eventpro/register.php](http://localhost/eventpro/register.php) and create an account. If you used a different folder name, change `eventpro` in the URL.
 
-The app creates `uploads/profiles/` when needed. The web server must be able to write to that directory to save profile pictures.
+The database connection defaults in `includes/db.php` are host `localhost`, database `eventpro`, user `root`, and an empty password. If your local MySQL credentials differ, update those values or set the `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` environment variables.
+
+The app creates `uploads/profiles/` when needed. Apache must be able to write to that directory to save profile pictures.
 
 ## Features
 
@@ -43,6 +31,5 @@ The app creates `uploads/profiles/` when needed. The web server must be able to 
 ├── includes/             # Shared PHP helpers and layout
 ├── css/style.css
 ├── js/main.js
-├── Dockerfile
-└── docker-compose.yml
+└── uploads/profiles/     # Uploaded profile pictures
 ```
